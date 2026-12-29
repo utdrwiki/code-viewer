@@ -4,13 +4,13 @@
         <title>{{ game }} script viewer - {{ script_name }}</title>
         {% include 'partials/head.html' %}
         <link rel="stylesheet" href="/static/script.css" />
-        <script src="/static/script.js"></script>
+        <script src="/static/script.js" defer></script>
     </head>
     <body>
         <main>
             <h1>{{ game }} script viewer</h1>
 
-            <strong><a href="index.html">&larr; back to main script listing</a></strong><br>
+            <strong><a href="index.html" id="back">&larr; back to main script listing</a></strong><br>
 
             <h2>{{ script_name }}</h2>
 

@@ -46,7 +46,8 @@
                         return {
                             numHits,
                             overflow: true,
-                            results
+                            results,
+                            codenameResults
                         };
                     }
                 }

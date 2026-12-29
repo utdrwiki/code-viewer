@@ -66,3 +66,23 @@ window.addEventListener('DOMContentLoaded', function() {
     };
     worker.postMessage(table.innerHTML);
 });
+
+document.getElementById('back').addEventListener('click', (e) => {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+
+    const nav = window.navigation;
+    let prev;
+    if (nav?.currentEntry) {
+        prev = nav.entries()[nav.currentEntry.index - 1]?.url;
+    } else if (history.length > 1) {
+        prev = document.referrer; // older browsers
+    }
+    if (!prev) return;
+
+    const from = new URL(prev);
+    const to = new URL(e.currentTarget.href);
+    if (from.origin === to.origin && from.pathname === to.pathname) {
+      e.preventDefault();
+      history.back();
+    }
+});

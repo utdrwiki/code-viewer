@@ -22,7 +22,7 @@ window.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        startElem.scrollIntoView();
+        startElem.scrollIntoView({block: 'center'});
 
         let current = startElem;
         while (current) {
